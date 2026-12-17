@@ -1,0 +1,31 @@
+name: Retrain GoldFlow X4 ML Model (Free Cloud)
+
+on:
+  schedule:
+    - cron: "0 1 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Train GoldFlow X4 Win-% model on fresh Gold candles
+        run: python ml/train_goldflow.py --output public/goldflow_model.json
+      - name: Commit updated model if changed
+        run: |
+          git config user.name "GoldFlow ML Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add public/goldflow_model.json
+          if git diff --staged --quiet; then
+            echo "No model change."
+          else
+            git commit -m "Auto-update GoldFlow X4 ML model"
+            git push
+          fi
