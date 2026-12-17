@@ -1,0 +1,64 @@
+{
+  "version": "1.0",
+  "modelType": "goldflow_logistic_v1",
+  "symbol": "XAU/USD (Starter \u2014 Run GitHub Action for Live Retrain)",
+  "interval": "15m",
+  "targetRR": 2.0,
+  "trainedAt": "2026-12-17T10:29:00Z",
+  "trainSamples": 645,
+  "testMetrics": {
+    "samples": 215,
+    "baseWinRate": 24.7,
+    "highConfWinRate": 19.4,
+    "brier": 0.2545
+  },
+  "features": [
+    "htf_aligned",
+    "delta_aligned",
+    "in_killzone",
+    "pd_aligned",
+    "body_atr",
+    "wick_reject",
+    "fvg_or_ob",
+    "sweep_recent",
+    "vol_z",
+    "score_norm"
+  ],
+  "means": [
+    0.596899,
+    0.562742,
+    0.350388,
+    0.409302,
+    0.529666,
+    0.310894,
+    0.182946,
+    0.164341,
+    1.080328,
+    0.477364
+  ],
+  "stds": [
+    0.490521,
+    0.257369,
+    0.477091,
+    0.491705,
+    0.34195,
+    0.19971,
+    0.386622,
+    0.370585,
+    0.302111,
+    0.086172
+  ],
+  "weights": [
+    0.158594,
+    -0.070641,
+    0.057904,
+    0.181338,
+    -0.141896,
+    0.003288,
+    -0.211953,
+    0.1357,
+    -0.062792,
+    -0.127461
+  ],
+  "bias": -0.047696
+}
